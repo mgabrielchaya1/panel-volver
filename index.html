@@ -2377,11 +2377,11 @@
                 }
 
                 const symptomCatalog = [
-                    { key: 'duerm', label: 'Mejor sueño' },
+                    { key: ['duerm', 'dormi mejor'], label: 'Mejor sueño' },
                     { key: 'rigidez', label: 'Menos rigidez' },
                     { key: 'movilidad', label: 'Más movilidad' },
                     { key: 'livian', label: 'Zona más liviana' },
-                    { key: 'tenso', label: 'Sigue tenso' },
+                    { key: ['tenso', 'tension al mover'], label: 'Sigue tenso' },
                     { key: 'inflam', label: 'Inflamación' },
                     { key: 'irrad', label: 'Irradiación' },
                     { key: 'hormigueo', label: 'Hormigueo' },
@@ -2389,7 +2389,7 @@
                 ];
                 const symptoms = [];
                 symptomCatalog.forEach(item => {
-                    if (norm.includes(item.key)) symptoms.push(item.label);
+                    if ([].concat(item.key).some(k => norm.includes(k))) symptoms.push(item.label);
                 });
 
                 const noteMatch = raw.match(/(?:nota|comentario|obs(?:ervaci[oó]n)?)\s*[:\-]\s*(.+)/i);
